@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PaymentService.Data;
 using PaymentService.Services;
+using Prometheus;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,22 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+var requests = Metrics.CreateCounter("http_requests_total", "Total HTTP requests",
+    new CounterConfiguration { LabelNames = new[] { "method", "route", "status_code" } });
+var duration = Metrics.CreateHistogram("http_request_duration_seconds", "HTTP request duration in seconds",
+    new HistogramConfiguration { LabelNames = new[] { "method", "route", "status_code" } });
+
+app.Use(async (ctx, next) =>
+{
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    await next();
+    sw.Stop();
+    var route = (ctx.GetEndpoint() as RouteEndpoint)?.RoutePattern.RawText ?? ctx.Request.Path.Value ?? "";
+    var labels = new[] { ctx.Request.Method, route, ctx.Response.StatusCode.ToString() };
+    requests.WithLabels(labels).Inc();
+    duration.WithLabels(labels).Observe(sw.Elapsed.TotalSeconds);
+});
+
 // Auto-migrate database schema on startup
 using (var scope = app.Services.CreateScope())
 {
@@ -60,6 +77,7 @@ app.MapGet("/health", () => Results.Ok(new
     port = 5003
 }));
 
+app.MapMetrics();
 app.MapControllers();
 
 app.Run();

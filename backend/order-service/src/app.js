@@ -3,11 +3,13 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const orderRoutes = require('./routes/order.routes');
 const { correlationId } = require('./middlewares/auth.middleware');
+const { metricsMiddleware, metricsHandler } = require('./metrics');
 
 const app = express();
 
 connectDB();
 
+app.use(metricsMiddleware);
 app.use(cors());
 app.use(express.json());
 app.use(correlationId);
@@ -15,6 +17,8 @@ app.use(correlationId);
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'healthy', service: 'order-service', port: 5005 });
 });
+
+app.get('/metrics', metricsHandler);
 
 app.use('/api/orders', orderRoutes);
 
