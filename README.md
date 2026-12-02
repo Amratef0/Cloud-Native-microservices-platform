@@ -1,24 +1,31 @@
 <div align="center">
 
-# 🛒 Rowad E-Commerce Platform
+# ☁️ Cloud-Native Microservices Platform
 
-### A production-ready, full-stack e-commerce system built on a polyglot microservices architecture
+### Rowad E-Commerce: a polyglot microservices system delivered with a complete DevOps toolchain
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/Python-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![.NET](https://img.shields.io/badge/C%23-ASP.NET%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-IaC-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-EC2%20%2B%20S3-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-Config-EE0000?style=for-the-badge&logo=ansible&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-k3s-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-CI%2FCD-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-Grafana-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-Dashboards-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 
-[Project Idea](#-project-idea) •
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/Python-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![.NET](https://img.shields.io/badge/C%23-.NET%209-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?style=flat-square&logo=mongodb&logoColor=white)
+
+[Idea](#-project-idea) •
 [Architecture](#️-system-architecture) •
+[DevOps Toolchain](#️-devops-toolchain) •
 [Quick Start](#-quick-start) •
-[Monitoring](#-monitoring) •
+[CI/CD](#-cicd-pipeline-jenkins) •
+[Monitoring](#-monitoring--observability) •
 [Team](#-team-members) •
-[Work Plan](#-work-plan) •
 [KPIs](#-kpis)
 
 </div>
@@ -29,278 +36,357 @@
 
 1. [Project Name](#-project-name)
 2. [Project Idea](#-project-idea)
-3. [Key Features](#-key-features)
-4. [System Architecture](#️-system-architecture)
-5. [Tech Stack](#-tech-stack)
-6. [Monorepo Structure](#-monorepo-structure)
-7. [Quick Start](#-quick-start)
-8. [Health Probes](#-health-probes)
-9. [DevOps & Deployment](#-devops--deployment)
-10. [Monitoring](#-monitoring)
-11. [Team Members](#-team-members)
-12. [Work Plan](#-work-plan)
-13. [Roles & Responsibilities](#-roles--responsibilities)
-14. [KPIs](#-kpis)
-15. [Instructor](#-instructor)
+3. [System Architecture](#️-system-architecture)
+4. [DevOps Toolchain](#️-devops-toolchain)
+5. [Repository Structure](#-repository-structure)
+6. [Quick Start](#-quick-start)
+7. [Infrastructure as Code: Terraform + Ansible](#️-infrastructure-as-code-terraform--ansible)
+8. [Kubernetes (k3s)](#️-kubernetes-k3s)
+9. [CI/CD Pipeline (Jenkins)](#-cicd-pipeline-jenkins)
+10. [Monitoring & Observability](#-monitoring--observability)
+11. [Security Notes & Roadmap](#-security-notes--roadmap)
+12. [Team Members](#-team-members)
+13. [Work Plan](#-work-plan)
+14. [Roles & Responsibilities](#-roles--responsibilities)
+15. [KPIs](#-kpis)
+16. [Instructor](#-instructor)
+17. [Project Files](#-project-files)
 
 ---
 
 ## 🏷️ Project Name
 
-**Rowad E-Commerce Platform** (رواد)
+**Cloud-Native Microservices Platform** (Rowad E-Commerce)
 
 ---
 
 ## 💡 Project Idea
 
-Rowad is a complete online shopping platform that lets customers browse a product catalog, search, manage a cart, place orders, and pay, all through a fast modern storefront.
+Rowad is an online store (browse, search, cart, orders, payments) built as **five independent microservices** in three languages, plus a React storefront.
 
-The core idea is to show how a real-world e-commerce system can be split into **small, autonomous microservices**, each owned by one responsibility and each written in the language that suits it best:
+The real goal of the project is **how it is delivered**: the whole system is containerized with Docker, provisioned on **AWS with Terraform**, configured with **Ansible**, deployed on **Kubernetes (k3s)** through a **Jenkins CI/CD pipeline** with smoke tests and automatic rollback, and observed with **Prometheus, Grafana, Loki, and Alertmanager**.
 
-- **Node.js** for I/O-heavy services (auth, cart, orders)
-- **Python FastAPI** for the product catalog and search
-- **C# ASP.NET Core** for the payment ledger
-
-Every service has its own database and communicates with the others over REST, which makes the platform easy to scale, deploy, monitor, and maintain independently.
-
----
-
-## ✨ Key Features
-
-| | Feature | Description |
-|:-:|:---|:---|
-| 🔐 | **Authentication** | Registration, login, user profile, and JWT-based sessions |
-| 🔎 | **Product Search** | Fast catalog browsing and search with interactive Swagger docs |
-| 🛍️ | **Smart Cart** | Persistent cart with automatic pricing |
-| 📦 | **Order Placement** | Orders validated against the Product and Payment services |
-| 💳 | **Payments** | Payment processing backed by a dedicated ledger |
-| 🌍 | **Checkout with Country** | Country-aware checkout flow |
-| 🔔 | **Notifications** | In-app notifications for user actions |
-| 📊 | **Observability** | Metrics, logs, dashboards, and alerts out of the box |
+| Service | Stack | Port | Data |
+|:---|:---|:---:|:---|
+| 🔐 Auth & User | Node.js (Express) | 5001 | MongoDB |
+| 📚 Product & Search | Python (FastAPI) | 5002 | MongoDB |
+| 💳 Payment | C# ASP.NET Core 9 | 5003 | SQLite (persistent volume) |
+| 🛒 Cart | Node.js (Express) | 5004 | MongoDB |
+| 📦 Order | Node.js (Express) | 5005 | MongoDB |
+| 🖥️ Frontend | React 19 + Nginx | 80 | n/a |
 
 ---
 
 ## 🏛️ System Architecture
 
+### Application
+
 ```mermaid
 flowchart TD
-    FE["🖥️ Frontend<br/>React 19 + TypeScript + Vite<br/>:5173"]
+    USER["🌐 Browser"] --> NGINX["🖥️ Frontend<br/>React 19 + Nginx :80<br/>reverse proxy for /api/*"]
 
-    FE --> AUTH["🔐 Auth Service<br/>Node.js :5001"]
-    FE --> PROD["📚 Product Service<br/>Python FastAPI :5002"]
-    FE --> CART["🛒 Cart Service<br/>Node.js :5004"]
-    FE --> ORDER["📦 Order Service<br/>Node.js :5005"]
+    NGINX -->|/api/auth, /api/users| AUTH["🔐 Auth Service :5001"]
+    NGINX -->|/api/products, /api/categories| PROD["📚 Product Service :5002"]
+    NGINX -->|/api/payment| PAY["💳 Payment Service :5003"]
+    NGINX -->|/api/cart| CART["🛒 Cart Service :5004"]
+    NGINX -->|/api/orders| ORDER["📦 Order Service :5005"]
 
-    AUTH --> ADB[("Auth DB")]
-    PROD --> PDB[("Products DB")]
-    CART --> CDB[("Cart DB")]
-
+    CART --> PROD
     ORDER --> PROD
-    ORDER --> PAY["💳 Payment Service<br/>C# .NET :5003"]
-    PAY --> LDB[("Ledger DB")]
+    ORDER --> PAY
+    ORDER --> CART
+
+    AUTH --> MONGO[("🍃 MongoDB 7<br/>one database per service")]
+    PROD --> MONGO
+    CART --> MONGO
+    ORDER --> MONGO
+    PAY --> SQLITE[("💾 SQLite ledger<br/>persistent volume")]
 ```
 
-<details>
-<summary>📟 ASCII version</summary>
+### Cloud Delivery
 
-```
-[ Frontend: React 19 + TypeScript + Vite (:5173) ]
-                      │
-   ┌──────────────────┼──────────────────┬──────────────────┐
-   ▼                  ▼                  ▼                  ▼
-[ Auth Service ]  [ Product Service ]  [ Cart Service ]   [ Order Service ]
-  Node.js :5001     Python :5002         Node.js :5004      Node.js :5005
-        │                  │                   │                  │
-        │                  │                   │         ┌────────┴────────┐
-        ▼                  ▼                   ▼         ▼                 ▼
-   (Auth DB)         (Products DB)         (Cart DB) [ Product :5002 ] [ Payment :5003 ]
-                                                                             C# .NET
-                                                                                │
-                                                                                ▼
-                                                                           (Ledger DB)
-```
+```mermaid
+flowchart LR
+    DEV["👨‍💻 Developer<br/>git push"] --> JEN["🏗️ Jenkins"]
+    JEN -->|build + push<br/>6 images in parallel| HUB["🐳 Docker Hub"]
+    JEN -->|kubectl apply -k| K3S
 
-</details>
+    subgraph AWS["☁️ AWS (eu-north-1)"]
+        TF["🟣 Terraform"] --> EC2["🖥️ EC2 t3.small<br/>Ubuntu 24.04"]
+        TF --> S3[("🪣 S3 bucket<br/>versioned, private")]
+        ANS["🔴 Ansible"] -->|Docker + k3s| EC2
+        EC2 --- K3S["☸️ k3s cluster<br/>namespace: rowad-ecommerce"]
+    end
+
+    HUB -->|pull images| K3S
+    JEN -.smoke test + auto rollback.-> K3S
+```
 
 ---
 
-## 🧰 Tech Stack
+## 🛠️ DevOps Toolchain
 
-| Layer | Technology |
-|:---|:---|
-| **Frontend** | React 19, TypeScript, Vite, Context-based store |
-| **Auth / Cart / Order** | Node.js, Express |
-| **Product & Search** | Python, FastAPI, Uvicorn |
-| **Payment** | C#, ASP.NET Core |
-| **Containerization** | Docker, Docker Compose |
-| **Monitoring** | Prometheus, Grafana, Loki, Alertmanager |
+| Area | Tool | What it does in this project |
+|:---|:---|:---|
+| **Containers** | Docker (multi-stage builds) | One image per service, with `HEALTHCHECK` and non-root runtime where applicable |
+| **Local orchestration** | Docker Compose | Full stack with MongoDB health-gated startup, one shared `backend` network, ports bound to `127.0.0.1` |
+| **Infrastructure as Code** | Terraform (AWS provider ~> 6.0) | EC2 server, key pair, security group, private versioned S3 bucket, auto-generated Ansible inventory |
+| **Configuration management** | Ansible | Installs Docker and k3s on the new server |
+| **Orchestration** | Kubernetes (k3s) + Kustomize | 12 manifests: namespace, secrets, configmaps, PVCs, MongoDB, 5 services, frontend, ingress |
+| **CI/CD** | Jenkins (`Jenkinsfile`) | Parallel image builds, push to Docker Hub, deploy to k3s, smoke tests, automatic rollback |
+| **Metrics** | Prometheus | Scrapes `/metrics` from all 5 services every 15s |
+| **Logs** | Loki + Promtail | Centralized container logs |
+| **Dashboards** | Grafana (provisioned from files) | `rowad-overview` dashboard, no manual setup |
+| **Alerting** | Alertmanager | Email alerts for downtime, errors, and latency |
 
 ---
 
-## 📁 Monorepo Structure
+## 📁 Repository Structure
 
 ```text
-rowad-ecommerce-platform/
-├── backend/                        # Polyglot Microservices Backend
-│   ├── auth-user-service/          # :5001  Auth, user profile & JWT        (Node.js)
-│   ├── product-search-service/     # :5002  Product catalog & search        (Python FastAPI)
-│   ├── payment-service/            # :5003  Payment processing ledger       (C# .NET)
-│   ├── cart-service/               # :5004  Shopping cart & pricing         (Node.js)
-│   ├── order-service/              # :5005  Order placement & validation    (Node.js)
-│   ├── DEVOPS_HANDOVER.md          # Technical DevOps handover specification
-│   └── README.md                   # Backend architecture documentation
+Cloud-Native-microservices-platform/
+├── backend/
+│   ├── auth-user-service/          # Node.js  :5001
+│   ├── product-search-service/     # FastAPI  :5002
+│   ├── payment-service/            # .NET 9   :5003
+│   ├── cart-service/               # Node.js  :5004
+│   ├── order-service/              # Node.js  :5005
+│   ├── DEVOPS_HANDOVER.md          # Service contracts, env vars, ports
+│   └── README.md
+├── frontend/                       # React 19 + Vite, served by Nginx (Dockerfile + nginx.conf)
 │
-├── frontend/                       # Storefront Web UI
-│   ├── public/                     # Static assets & icons
-│   ├── src/
-│   │   ├── api/client.ts           # Typed REST client for each microservice
-│   │   ├── app/                    # Routes, app shell & central store Context
-│   │   ├── components/             # Reusable UI (Header, Notifications)
-│   │   └── pages/                  # Home, Product, Cart, Auth, Checkout
-│   ├── .env.example                # Sample frontend environment config
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── README.md                   # Frontend documentation
+├── infra/                          # ☁️ Infrastructure as Code
+│   ├── main.tf                     #   EC2, security group, key pair, S3, inventory generation
+│   ├── variables.tf                #   allowed_ips (validated CIDRs), ssh_public_key_path
+│   └── ansible/
+│       ├── playbook.yml            #   Docker + k3s installation
+│       └── inventory.tftpl         #   Inventory template filled by Terraform
 │
-├── monitoring/                     # Prometheus, Grafana, Loki, Alertmanager configs
+├── k8s/                            # ☸️ Kubernetes manifests (Kustomize)
+│   ├── 00-namespace.yaml … 11-ingress.yaml
+│   ├── kustomization.yaml
+│   ├── deploy.sh / deploy.ps1
+│   ├── build-and-push.sh / build-and-push.ps1
+│   └── README.md
+│
+├── monitoring/                     # 📊 Observability configs
+│   ├── alerts.yml                  #   Prometheus alert rules
+│   ├── alertmanager/alertmanager.yml
+│   ├── loki/loki.yml
+│   ├── promtail/promtail.yml
+│   └── grafana/                    #   Provisioned datasources + dashboard JSON
+│
+├── .github/workflows/main.yaml     # GitHub Actions workflow (currently disabled)
+├── Jenkinsfile                     # 🏗️ Active CI/CD pipeline
 ├── docker-compose.yml              # Application stack
 ├── docker-compose.monitoring.yml   # Monitoring stack
-├── .gitignore
-└── README.md                       # You are here
+├── prometheus.yml                  # Scrape configuration
+├── start-all.bat / stop-all.bat    # Windows helpers
+└── README.md
 ```
 
 ---
 
 ## ⚡ Quick Start
 
-> **Prerequisites:** Node.js 18+, Python 3.10+, .NET SDK, and (optionally) Docker.
-
-### 1️⃣ Run the Backend Microservices
-
-Open one terminal per service.
-
-<details open>
-<summary><b>🔐 Auth & User Service — Port 5001</b></summary>
+### Option A: Docker Compose (local, one command)
 
 ```bash
-cd backend/auth-user-service
-npm install
-npm start
+docker compose up -d --build
 ```
 
-</details>
+Open **http://localhost** (Nginx serves the React app and proxies `/api/*` to the services).
 
-<details open>
-<summary><b>📚 Product & Search Service — Port 5002</b></summary>
+Optional environment variables: `JWT_SECRET`, `BREVO_SMTP_USER`, `BREVO_SMTP_PASS`, `DOCKERHUB_USER`, `IMAGE_TAG`.
 
 ```bash
-cd backend/product-search-service
-python -m venv .venv
-# Windows: .venv\Scripts\activate | Unix: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 5002
+docker compose ps                        # status
+docker compose logs -f order-service     # follow logs
+docker compose down                      # stop
 ```
 
-</details>
-
-<details open>
-<summary><b>💳 Payment Service — Port 5003</b></summary>
-
-```bash
-cd backend/payment-service
-dotnet run
-```
-
-</details>
-
-<details open>
-<summary><b>🛒 Cart Service — Port 5004</b></summary>
-
-```bash
-cd backend/cart-service
-npm install
-npm start
-```
-
-</details>
-
-<details open>
-<summary><b>📦 Order Service — Port 5005</b></summary>
-
-```bash
-cd backend/order-service
-npm install
-npm start
-```
-
-</details>
-
-### 2️⃣ Run the Frontend Storefront — Port 5173
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-🌐 Open your browser at **http://localhost:5173**
-
----
-
-## 🩺 Health Probes
-
-| Service | Endpoint |
-|:---|:---|
-| 🔐 Auth | `GET http://localhost:5001/health` |
-| 📚 Product | `GET http://localhost:5002/health` |
-| 💳 Payment | `GET http://localhost:5003/health` |
-| 🛒 Cart | `GET http://localhost:5004/health` |
-| 📦 Order | `GET http://localhost:5005/health` |
-| 📖 Interactive API Docs (FastAPI) | `http://localhost:5002/docs` |
-
----
-
-## 🤝 DevOps & Deployment
-
-For containerization, Dockerfiles, Kubernetes, or deployment automation, see:
-
-👉 [`backend/DEVOPS_HANDOVER.md`](backend/DEVOPS_HANDOVER.md)
-
----
-
-## 📊 Monitoring
-
-**Prometheus + Grafana + Loki + Alertmanager.**
-
-The monitoring stack lives in `docker-compose.monitoring.yml` and must be started **together with** the app file, because Prometheus reaches the services by their compose names on the shared `backend` network:
+### Option B: Compose + full monitoring stack
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build
 ```
 
-| Tool | URL | Notes |
-|:---|:---|:---|
-| 📈 **Grafana** | http://localhost:3000 | Login `admin` / `admin` (or `GRAFANA_ADMIN_PASSWORD` if set). Dashboard: **Dashboards > Rowad > Rowad Services Overview** |
-| 🔥 **Prometheus** | http://localhost:9090 | Check **Status > Targets**: all 5 services must be `UP` |
-| 🚨 **Alertmanager** | http://localhost:9093 | Alert routing. Set a real SMTP password in `monitoring/alertmanager/alertmanager.yml` locally, **never commit it** |
-| 📜 **Loki** | http://localhost:3100/ready | Log storage, queried from Grafana |
+### Option C: Kubernetes
 
-Grafana is fully provisioned from files (no clicking needed):
-
-```text
-monitoring/grafana/
-├── provisioning/datasources/datasources.yml   # Prometheus, Loki, Alertmanager
-├── provisioning/dashboards/dashboards.yml     # Tells Grafana to load the JSON below
-└── dashboards/rowad-overview.json             # Health, traffic, errors, latency, CPU/RAM, logs
+```bash
+./k8s/deploy.sh                          # or .\k8s\deploy.ps1 on Windows
+# or
+kubectl apply -k k8s/
+kubectl port-forward svc/frontend 8080:80 -n rowad-ecommerce
 ```
 
-> 🔒 All ports are bound to `127.0.0.1`.
->
-> 🛑 Stop with:
-> ```bash
-> docker compose -f docker-compose.yml -f docker-compose.monitoring.yml down
-> ```
-> Add `-v` to also delete stored metrics, logs, and dashboard edits.
+### Option D: Full cloud deployment on AWS
+
+```bash
+# 1. Provision the server and S3 bucket
+cd infra
+terraform init
+terraform apply -var='allowed_ips=["YOUR.IP.ADDRESS/32"]'
+
+# 2. Configure it (Docker + k3s); Terraform already wrote ansible/inventory.ini
+cd ansible
+ansible-playbook -i inventory.ini playbook.yml
+
+# 3. Push images and deploy (or let Jenkins do it)
+cd ../..
+./k8s/build-and-push.sh <dockerhub_user> latest
+kubectl apply -k k8s/
+```
+
+### 🩺 Health probes
+
+| Service | Endpoint |
+|:---|:---|
+| Auth | `GET :5001/health` |
+| Product | `GET :5002/health` (Swagger: `:5002/docs`) |
+| Payment | `GET :5003/health` |
+| Cart | `GET :5004/health` |
+| Order | `GET :5005/health` |
+| Frontend (Nginx) | `GET /nginx-health` |
+
+---
+
+## ☁️ Infrastructure as Code: Terraform + Ansible
+
+### Terraform (`infra/main.tf`)
+
+| Resource | Details |
+|:---|:---|
+| **Provider** | AWS, region `eu-north-1`, provider version `~> 6.0` |
+| **AMI** | Latest Ubuntu 24.04, resolved automatically through AWS SSM |
+| **EC2 instance** | `t3.small`, 20 GB `gp3` root volume, tagged `rowad-server` |
+| **Key pair** | `rowad-key`, public key read from a variable |
+| **Security group** | SSH (22) and Kubernetes API (6443) **only from `allowed_ips`**; HTTP (80) open to the public |
+| **S3 bucket** | Name made unique with the AWS account ID, **all public access blocked**, **versioning enabled** |
+| **Outputs** | `server_ip`, `bucket_name` |
+| **Generated file** | `ansible/inventory.ini`, written automatically with the new server IP |
+
+Input validation: every value in `allowed_ips` must be a valid CIDR (for example `1.2.3.4/32`), otherwise `terraform plan` fails with a clear message.
+
+State and secrets are excluded from Git (`.terraform/`, `*.tfstate*`, `*.tfvars`, `inventory.ini`).
+
+### Ansible (`infra/ansible/playbook.yml`)
+
+1. Update apt cache
+2. Install `docker.io`, `curl`, `git`
+3. Enable and start Docker, add the `ubuntu` user to the `docker` group
+4. Install **k3s** (idempotent), with kubeconfig readable, bundled Traefik disabled, and the server IP added as a TLS SAN so `kubectl` works remotely
+
+---
+
+## ☸️ Kubernetes (k3s)
+
+All resources live in the `rowad-ecommerce` namespace and deploy with a single `kubectl apply -k k8s/`.
+
+| Manifest | Resources |
+|:---|:---|
+| `00-namespace` | Namespace |
+| `01-secrets` | JWT secret and Brevo SMTP credentials |
+| `02-configmaps` | Backend config and the frontend Nginx proxy config |
+| `03-storage` | PVCs: **5Gi** for MongoDB, **1Gi** for the payment ledger |
+| `04-mongodb` | MongoDB 7, `Recreate` strategy, exec liveness/readiness probes |
+| `05` – `09` | Payment, Auth, Product, Cart, Order deployments and services |
+| `10-frontend` | React + Nginx, `LoadBalancer` service on port 80 |
+| `11-ingress` | NGINX Ingress path routing for every `/api/*` route |
+
+Production-minded details already in the manifests:
+
+- ✅ Readiness and liveness probes on every workload
+- ✅ CPU and memory requests/limits
+- ✅ `initContainer` that waits for MongoDB before each service starts
+- ✅ Config separated from code (ConfigMaps and Secrets)
+- ✅ Persistent volumes for stateful data
+- ✅ Standard `app.kubernetes.io/*` labels
+
+---
+
+## 🏗️ CI/CD Pipeline (Jenkins)
+
+Defined in the root [`Jenkinsfile`](Jenkinsfile).
+
+```mermaid
+flowchart LR
+    A["📥 Checkout"] --> B["🔑 Docker Hub login"]
+    B --> C["🐳 Build & push<br/>6 images in parallel"]
+    C --> D["🚀 Deploy to k3s<br/>(main branch only)"]
+    D --> E["🩺 Smoke test"]
+    E -->|pass| OK["✅ Done"]
+    D -->|fail| R["⏪ Auto rollback"]
+    E -->|fail| R
+    R --> LO["🔒 Docker logout"]
+    OK --> LO
+```
+
+| Stage | What happens |
+|:---|:---|
+| **Checkout** | Pulls the source |
+| **Docker Hub login** | Uses Jenkins credentials (`dockerhub-credentials`), password via stdin |
+| **Build and Push** | Auth, Product, Cart, Order, Payment, and Frontend images build **in parallel**; each is tagged with `BUILD_NUMBER` and `latest` |
+| **Deploy to k3s** | Copies `k8s/`, rewrites `:latest` to `:<BUILD_NUMBER>` so every release is traceable, runs `kubectl apply -k`, then waits for `rollout status` on all 6 deployments (180s timeout). Runs only on `main`. Uses the `k3s-kubeconfig` secret file credential |
+| **Smoke test** | Checks `/nginx-health`, calls `/health` on all 5 services, and verifies `/api/products/` returns data |
+| **Post: failure** | If the deploy stage started, runs `kubectl rollout undo` on every deployment |
+| **Post: always** | `docker logout` |
+
+> ℹ️ A GitHub Actions workflow (`.github/workflows/main.yaml`) is kept in the repo for reference but is currently commented out. **Jenkins is the active pipeline.**
+
+---
+
+## 📊 Monitoring & Observability
+
+Started with `docker-compose.monitoring.yml` (always together with `docker-compose.yml`, so Prometheus can reach services by name).
+
+| Tool | URL | Role |
+|:---|:---|:---|
+| 📈 **Grafana** 11.3 | http://localhost:3000 | Login `admin` / `GRAFANA_ADMIN_PASSWORD` (default `admin`, change it). Home dashboard: **Rowad Services Overview** |
+| 🔥 **Prometheus** 2.55 | http://localhost:9090 | Scrapes the 5 services every 15s. Check **Status > Targets** |
+| 🚨 **Alertmanager** 0.27 | http://localhost:9093 | Routes alerts to email (SMTP via Brevo) |
+| 📜 **Loki** 3.2 + **Promtail** | http://localhost:3100/ready | Collects Docker container logs |
+
+Every backend exposes `/metrics` with `http_requests_total` and `http_request_duration_seconds` (plus default runtime metrics).
+
+### Alert rules (`monitoring/alerts.yml`)
+
+| Alert | Condition | For | Severity |
+|:---|:---|:---:|:---:|
+| **ServiceDown** | `up == 0` | 1 min | 🔴 critical |
+| **HighErrorRate** | 5xx responses above **5%** of requests | 5 min | 🟠 warning |
+| **HighLatency** | p95 response time above **1 second** | 5 min | 🟠 warning |
+
+Grafana is provisioned entirely from files (datasources, dashboard provider, dashboard JSON), so a fresh clone gives you the same dashboards with no clicking.
+
+```bash
+# Stop the stack (add -v to also delete metrics, logs and dashboard edits)
+docker compose -f docker-compose.yml -f docker-compose.monitoring.yml down
+```
+
+---
+
+## 🔒 Security Notes & Roadmap
+
+**Already in place**
+
+- Terraform security group restricts SSH and the Kubernetes API to the team's IPs
+- S3 bucket blocks all public access and keeps object versions
+- Terraform state, `.tfvars`, and generated inventory are git-ignored
+- Compose ports are bound to `127.0.0.1` (only the frontend is public)
+- Jenkins uses stored credentials, never plaintext, and logs out of Docker Hub after each run
+- Automatic rollback when a deployment or smoke test fails
+
+**Roadmap**
+
+- [ ] Replace the placeholder JWT secret in `k8s/01-secrets.yaml` with a generated value injected at deploy time (or AWS Secrets Manager)
+- [ ] Set a real SMTP password for Alertmanager locally and keep it out of Git
+- [ ] Change the default Grafana password
+- [ ] Move Terraform state to a remote backend (S3 + locking)
+- [ ] Enable HTTPS/TLS on the ingress
+- [ ] Re-enable the GitHub Actions workflow for pull-request checks
+- [ ] Add Prometheus and Grafana to the Kubernetes cluster
+- [ ] Run more than one replica per service with resource-based autoscaling
 
 ---
 
@@ -311,11 +397,11 @@ monitoring/grafana/
 | 1 | _Member Name_ | Team Lead / Project Manager | [@username](https://github.com/username) |
 | 2 | _Member Name_ | Frontend Developer | [@username](https://github.com/username) |
 | 3 | _Member Name_ | Backend Developer (Node.js) | [@username](https://github.com/username) |
-| 4 | _Member Name_ | Backend Developer (Python) | [@username](https://github.com/username) |
-| 5 | _Member Name_ | Backend Developer (C# .NET) | [@username](https://github.com/username) |
-| 6 | _Member Name_ | DevOps Engineer | [@username](https://github.com/username) |
+| 4 | _Member Name_ | Backend Developer (Python / .NET) | [@username](https://github.com/username) |
+| 5 | _Member Name_ | DevOps Engineer (Containers, CI/CD) | [@username](https://github.com/username) |
+| 6 | _Member Name_ | DevOps Engineer (Cloud, Kubernetes, Monitoring) | [@username](https://github.com/username) |
 
-> ✏️ Replace the placeholders above with the real team information.
+> ✏️ Replace the placeholders with the real team information.
 
 ---
 
@@ -323,14 +409,16 @@ monitoring/grafana/
 
 | Phase | Timeline | Goals | Deliverables |
 |:---|:---:|:---|:---|
-| **1. Planning & Analysis** | Week 1 | Define requirements, user stories, and service boundaries | Requirements doc, architecture diagram |
-| **2. Design** | Week 2 | API contracts, database schemas, UI wireframes | API specs, ERDs, Figma / wireframes |
-| **3. Core Backend** | Weeks 3–4 | Build Auth, Product, and Payment services | Working services with `/health` endpoints |
-| **4. Business Backend** | Weeks 5–6 | Build Cart and Order services; integrate with Product and Payment | End-to-end order flow via API |
-| **5. Frontend** | Weeks 5–7 | Build storefront pages and connect to services | Home, Product, Cart, Auth, Checkout |
-| **6. DevOps & Monitoring** | Week 8 | Dockerize, Compose, set up Prometheus / Grafana / Loki | `docker-compose` stacks, dashboards, alerts |
-| **7. Testing & QA** | Week 9 | Integration tests, bug fixing, performance checks | Test report, stable release |
-| **8. Documentation & Delivery** | Week 10 | Final docs, demo, and presentation | README, DevOps handover, live demo |
+| **1. Planning & Analysis** | Week 1 | Requirements, service boundaries, tool selection | Architecture diagram, DevOps toolchain plan |
+| **2. Design** | Week 2 | API contracts, database design, cloud and network design | API specs, `DEVOPS_HANDOVER.md` |
+| **3. Microservices Development** | Weeks 3–5 | Build the 5 services and the React storefront | Working services with `/health` and `/metrics` |
+| **4. Containerization** | Week 5 | Dockerfiles, health checks, Docker Compose | Images for all 6 components, `docker-compose.yml` |
+| **5. Infrastructure as Code** | Week 6 | Provision AWS with Terraform, configure with Ansible | `infra/` (EC2, SG, S3, k3s) |
+| **6. Kubernetes** | Week 7 | Manifests, storage, probes, ingress, Kustomize | `k8s/` and deploy scripts |
+| **7. CI/CD** | Week 8 | Jenkins pipeline: build, push, deploy, smoke test, rollback | `Jenkinsfile` |
+| **8. Monitoring & Alerting** | Week 9 | Prometheus, Loki, Grafana dashboards, alert rules | `monitoring/`, `docker-compose.monitoring.yml` |
+| **9. Testing & Hardening** | Week 10 | End-to-end tests, failure drills, security review | Test report, security roadmap |
+| **10. Documentation & Delivery** | Week 11 | Final docs, demo, presentation | README, live demo |
 
 > 📅 Adjust the timeline to match your actual course schedule.
 
@@ -340,27 +428,32 @@ monitoring/grafana/
 
 | Role | Responsibilities |
 |:---|:---|
-| **🧭 Team Lead / Project Manager** | Plans sprints, tracks progress, coordinates the team, communicates with the instructor, and reviews pull requests |
-| **🎨 Frontend Developer** | Builds the React storefront, the typed API client, routing, global state, and UI/UX polish |
-| **🟢 Backend Developer (Node.js)** | Owns the Auth, Cart, and Order services, including JWT, pricing logic, and order validation |
-| **🐍 Backend Developer (Python)** | Owns the Product & Search service, catalog data, search, and FastAPI documentation |
-| **🔷 Backend Developer (C# .NET)** | Owns the Payment service and its ledger, and ensures payment integrity |
-| **🛠️ DevOps Engineer** | Maintains Dockerfiles, Compose files, CI/CD, monitoring stack, alerting, and the DevOps handover |
-| **🧪 QA / Documentation** _(shared)_ | Writes tests, verifies health probes, and keeps all READMEs accurate |
+| **🧭 Team Lead / Project Manager** | Plans sprints, tracks progress, coordinates the team, communicates with the instructor, reviews pull requests |
+| **🎨 Frontend Developer** | Builds the React storefront, API client, routing, and state; maintains the Nginx config |
+| **🟢 Backend Developer (Node.js)** | Owns Auth, Cart, and Order services: JWT, pricing, order validation, idempotency |
+| **🐍🔷 Backend Developer (Python / .NET)** | Owns the Product & Search and Payment services, catalog seeding, and the payment ledger |
+| **🐳 DevOps Engineer: Containers & CI/CD** | Dockerfiles, Compose stacks, Docker Hub images, the Jenkins pipeline, smoke tests, and rollback logic |
+| **☁️ DevOps Engineer: Cloud & Observability** | Terraform and Ansible, k3s and Kubernetes manifests, secrets handling, Prometheus / Grafana / Loki / Alertmanager, alert rules |
 
 ---
 
 ## 📈 KPIs
 
-### ⚙️ Technical KPIs
+### 🛠️ DevOps KPIs
 
-| KPI | Target |
-|:---|:---:|
-| Service availability (all 5 services `UP` in Prometheus) | ≥ 99% |
-| API response time (p95) | < 500 ms |
-| Error rate (5xx responses) | < 1% |
-| Health probe coverage | 5 / 5 services |
-| Successful end-to-end order flow (browse → cart → order → pay) | 100% |
+| KPI | Target | How it is measured |
+|:---|:---:|:---|
+| Services containerized | 6 / 6 | Images built by Jenkins |
+| Services with health probes (`/health`) | 5 / 5 | Smoke test stage |
+| Prometheus targets in `UP` state | 5 / 5 | Prometheus **Status > Targets** |
+| Time to detect a down service | ≤ 1 min | `ServiceDown` alert (`for: 1m`) |
+| Error rate (5xx) | < 5% | `HighErrorRate` alert threshold |
+| p95 latency | < 1 s | `HighLatency` alert threshold |
+| Deployments with automatic rollback on failure | 100% | Jenkins `post { failure }` |
+| Release traceability (image tag = build number) | 100% | Deploy stage |
+| Infrastructure created from code (no manual console work) | 100% | `terraform apply` + Ansible |
+| Secrets committed to Git | 0 | Security roadmap items closed |
+| Clean-machine local startup | ≤ 10 min | `docker compose up -d --build` |
 
 ### 📋 Project KPIs
 
@@ -368,9 +461,8 @@ monitoring/grafana/
 |:---|:---:|
 | Milestones delivered on schedule | ≥ 90% |
 | Pull requests reviewed before merge | 100% |
-| Documentation completeness (README + service docs) | 100% |
+| Documentation completeness | 100% |
 | Open critical bugs at final delivery | 0 |
-| Team meetings / stand-ups attended | ≥ 90% |
 
 ---
 
@@ -380,8 +472,25 @@ monitoring/grafana/
 
 ---
 
-<div align="center">
+## 📂 Project Files
 
+**Track: Software Development.** All project files are uploaded directly inside this repository.
+
+| Path | Description |
+|:---|:---|
+| [`backend/`](backend/) | Auth, Product, Payment, Cart, and Order microservices |
+| [`frontend/`](frontend/) | React 19 storefront with Nginx Dockerfile |
+| [`infra/`](infra/) | Terraform (AWS) and Ansible (Docker + k3s) |
+| [`k8s/`](k8s/) | Kubernetes manifests, Kustomize, deploy scripts |
+| [`monitoring/`](monitoring/) | Prometheus alerts, Alertmanager, Loki, Promtail, Grafana provisioning |
+| [`Jenkinsfile`](Jenkinsfile) | CI/CD pipeline |
+| [`docker-compose.yml`](docker-compose.yml) | Application stack |
+| [`docker-compose.monitoring.yml`](docker-compose.monitoring.yml) | Monitoring stack |
+| [`backend/DEVOPS_HANDOVER.md`](backend/DEVOPS_HANDOVER.md) | DevOps handover specification |
+
+---
+
+<div align="center">
 
 
 ⭐ If you like this project, give it a star!
